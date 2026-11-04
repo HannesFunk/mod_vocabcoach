@@ -16,6 +16,8 @@
 
 namespace mod_vocabcoach;
 
+use stdClass;
+
 /**
  * Helper to get/set per-user check mode preferences per activity.
  * @package   mod_vocabcoach
@@ -29,8 +31,6 @@ class user_preferences {
 
     /** @var int User ID */
     private int $userid;
-    /** @var mixed existing DB user preferences */
-    private mixed $existingprefs;
 
     /**
      * Constructor.
@@ -39,10 +39,8 @@ class user_preferences {
      * @param int $userid User ID
      */
     public function __construct(int $cmid, int $userid) {
-        global $DB;
         $this->cmid = $cmid;
         $this->userid = $userid;
-        $this->existingprefs = $DB->get_record('vocabcoach_userprefs', ['cmid' => $this->cmid, 'userid' => $this->userid]);
     }
 
     /**
@@ -54,12 +52,22 @@ class user_preferences {
     }
 
     /**
+     * Query the DB for the user preference for this cm, if existing.
+     *
+     * @return stdClass|false The preference
+     */
+    private function get_record(string $fields = '*'): stdClass|false {
+        global $DB;
+        return $DB->get_record('vocabcoach_userprefs', ['cmid' => $this->cmid, 'userid' => $this->userid], $fields);
+    }
+
+    /**
      * Get the user preference for this cm; default to 'random' if none.
      *
      * @return string
      */
     public function get_mode(): string {
-        $record = $this->existingprefs;
+        $record = $this->get_record('mode');
         if (!$record) {
             return 'random';
         }
@@ -92,7 +100,6 @@ class user_preferences {
      * @return void
      */
     public function set_mode(string $mode): void {
-        global $DB;
         if (!in_array($mode, self::allowed_modes(), true)) {
             throw new \invalid_parameter_exception('invalidmode');
         }
@@ -103,13 +110,7 @@ class user_preferences {
             'mode' => $mode,
             'timemodified' => $now,
         ];
-        $existing = $this->existingprefs;
-        if ($existing) {
-            $data->id = $existing->id;
-            $DB->update_record('vocabcoach_userprefs', $data);
-        } else {
-            $DB->insert_record('vocabcoach_userprefs', $data);
-        }
+        $this->update_preference($data);
     }
 
     /**
@@ -118,14 +119,12 @@ class user_preferences {
      * @return bool
      */
     public function get_email_notifications_enabled(): bool {
-        global $DB;
-        $record = $this->existingprefs;
+        $record = $this->get_record('email_notifications');
         if ($record) {
             return $record->email_notifications;
         }
-        $cm = get_coursemodule_from_id('vocabcoach', $this->cmid, 0, false, MUST_EXIST);
-        $moduleinstance = $DB->get_record('vocabcoach', ['id' => $cm->instance], '*', MUST_EXIST);
-        return $moduleinstance->notifications_optout;
+
+        return $this->is_instance_notification_enabled();
     }
 
     /**
@@ -135,8 +134,6 @@ class user_preferences {
      * @return void
      */
     public function set_email_notifications(bool $enabled): void {
-        global $DB;
-
         $now = time();
         $data = (object) [
             'cmid' => $this->cmid,
@@ -144,13 +141,39 @@ class user_preferences {
             'email_notifications' => $enabled ? 1 : 0,
             'timemodified' => $now,
         ];
+        $this->update_preference($data);
+    }
 
-        $existing = $this->existingprefs;
+    /**
+     * Update the user's preferences
+     *
+     * @param stdClass $data New preferences
+     * @return void
+     */
+    private function update_preference (stdClass $data): void {
+        global $DB;
+        $existing = $this->get_record('id');
+
         if ($existing) {
             $data->id = $existing->id;
             $DB->update_record('vocabcoach_userprefs', $data);
         } else {
+            if (!isset($data->email_notifications)) {
+                $data->email_notifications = $this->is_instance_notification_enabled();
+            }
             $DB->insert_record('vocabcoach_userprefs', $data);
         }
+    }
+
+    /**
+     * Return whether the activity setting has notifications enabled by default.
+     *
+     * @return bool
+     */
+    private function is_instance_notification_enabled(): bool {
+        global $DB;
+        $cm = get_coursemodule_from_id('vocabcoach', $this->cmid, 0, false, MUST_EXIST);
+        $moduleinstance = $DB->get_record('vocabcoach', ['id' => $cm->instance], '*', MUST_EXIST);
+        return $moduleinstance->notifications_optout;
     }
 }

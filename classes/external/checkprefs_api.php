@@ -44,7 +44,6 @@ class checkprefs_api extends external_api {
     public static function set_mode_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id', VALUE_REQUIRED),
-            'userid' => new external_value(PARAM_INT, 'User id', VALUE_REQUIRED),
             'mode' => new external_value(PARAM_ALPHANUMEXT, 'Mode (front, back, random, type)', VALUE_REQUIRED),
         ]);
     }
@@ -52,12 +51,21 @@ class checkprefs_api extends external_api {
     /**
      * Sets the check mode for a user in a specific course module.
      * @param int $cmid Course module id
-     * @param int $userid User id
      * @param string $mode Mode (front, back, random, type)
      */
-    public static function set_mode(int $cmid, int $userid, string $mode): void {
-        self::validate_parameters(self::set_mode_parameters(), ['cmid' => $cmid, 'userid' => $userid, 'mode' => $mode]);
-        $userprefs = new \mod_vocabcoach\user_preferences($cmid, $userid);
+    public static function set_mode(int $cmid, string $mode): void {
+        global $USER;
+
+        ['cmid' => $cmid, 'mode' => $mode] = self::validate_parameters(
+            self::set_mode_parameters(),
+            ['cmid' => $cmid, 'mode' => $mode]
+        );
+
+        $context = \core\context\module::instance($cmid);
+        self::validate_context($context);
+        require_capability('mod/vocabcoach:view', $context);
+
+        $userprefs = new \mod_vocabcoach\user_preferences($cmid, $USER->id);
         $userprefs->set_mode($mode);
     }
 
@@ -78,7 +86,6 @@ class checkprefs_api extends external_api {
     public static function set_email_notifications_parameters(): external_function_parameters {
         return new external_function_parameters([
             'cmid' => new external_value(PARAM_INT, 'Course module id', VALUE_REQUIRED),
-            'userid' => new external_value(PARAM_INT, 'User id', VALUE_REQUIRED),
             'enabled' => new external_value(PARAM_BOOL, 'Whether email notifications are enabled', VALUE_REQUIRED),
         ]);
     }
@@ -86,30 +93,29 @@ class checkprefs_api extends external_api {
     /**
      * Sets the email notification preference for a user in a specific course module.
      * @param int $cmid Course module id
-     * @param int $userid User id
      * @param bool $enabled Whether email notifications are enabled
-     *
-     * @return array Success flag
      */
-    public static function set_email_notifications(int $cmid, int $userid, bool $enabled): array {
+    public static function set_email_notifications(int $cmid, bool $enabled): void {
+        global $USER;
         self::validate_parameters(self::set_email_notifications_parameters(), [
             'cmid' => $cmid,
-            'userid' => $userid,
             'enabled' => $enabled,
         ]);
-        $userprefs = new \mod_vocabcoach\user_preferences($cmid, $userid);
+
+        $context = \core\context\module::instance($cmid);
+        self::validate_context($context);
+        require_capability('mod/vocabcoach:view', $context);
+
+        $userprefs = new \mod_vocabcoach\user_preferences($cmid, $USER->id);
         $userprefs->set_email_notifications($enabled);
-        return ['success' => true];
     }
 
     /**
      * Describes the return structure of the service.
      *
-     * @return external_single_structure the return structure
+     * @return external_single_structure|null the return structure
      */
-    public static function set_email_notifications_returns(): external_single_structure {
-        return new external_single_structure([
-            'success' => new external_value(PARAM_BOOL, 'Success flag'),
-        ]);
+    public static function set_email_notifications_returns(): ?external_single_structure {
+        return null;
     }
 }

@@ -95,7 +95,7 @@ export function init(cmid, userid) {
         if (mode === 'empty') {
             return;
         }
-        setCheckModeAJAX(cmid, userid, mode)
+        setCheckModeAJAX(cmid, mode)
             .catch(err => notification.exception(err))
             .then(() => {
                     return getString('notification_userprefs_updated', 'mod_vocabcoach').then(msg => {
@@ -115,7 +115,7 @@ export function init(cmid, userid) {
     if (emailNotificationsCheckbox) {
         emailNotificationsCheckbox.addEventListener('change', () => {
             const enabled = emailNotificationsCheckbox.checked;
-            setEmailNotificationsAJAX(cmid, userid, enabled)
+            setEmailNotificationsAJAX(cmid,enabled)
                 .catch(err => notification.exception(err))
                 .then(() => {
                     return getString('notification_userprefs_updated', 'mod_vocabcoach').then(msg => {

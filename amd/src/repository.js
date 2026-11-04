@@ -96,19 +96,16 @@ export const getClassTotalAJAX = (
  * Stores the user's preferred check mode.
  *
  * @param {Number} cmid The course module id.
- * @param {Number} userid The id of the user.
  * @param {String} mode The check mode to store.
  * @returns {Promise} Resolves once the preference has been saved.
  */
 export const setCheckModeAJAX = (
     cmid,
-    userid,
     mode
 ) => fetchMany([{
     methodname: 'mod_vocabcoach_set_checkmode',
     args: {
         cmid,
-        userid,
         mode,
     },
 }])[0];
@@ -117,19 +114,16 @@ export const setCheckModeAJAX = (
  * Stores whether the user wants to receive email reminders.
  *
  * @param {Number} cmid The course module id.
- * @param {Number} userid The id of the user.
  * @param {Boolean} enabled Whether reminders are enabled.
  * @returns {Promise} Resolves once the preference has been saved.
  */
 export const setEmailNotificationsAJAX = (
     cmid,
-    userid,
     enabled
 ) => fetchMany([{
     methodname: 'mod_vocabcoach_set_email_notifications',
     args: {
         cmid,
-        userid,
         enabled,
     },
 }])[0];

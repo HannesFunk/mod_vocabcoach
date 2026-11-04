@@ -139,6 +139,7 @@ $string['lists_empty'] = 'Keine Vokabelliste gefunden.';
 $string['lists_onlyown'] = 'Nur eigene anzeigen';
 $string['lists_pagetitle'] = 'Vokabelcoach - Vokabellisten';
 $string['loading'] = "Lädt...";
+$string['messageprovider:due_notification'] = 'Benachrichtigungen über fällige Vokabeln';
 $string['modulename'] = 'Vokabelkasten';
 $string['modulenameplural'] = 'Vokabelkästen';
 $string['move_undue'] = 'Vokabeln, die vor Ablauf der Wiederholungszeit abgefragt werden, ins nächste Fach bewegen.';

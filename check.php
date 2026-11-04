@@ -63,11 +63,8 @@ if ($listid) {
     $stage = required_param('stage', PARAM_INT);
     $checkcontext['subheadline']  = get_string('box', 'mod_vocabcoach') . " " . $stage;
 
-    $vocabapi = new \mod_vocabcoach\external\vocab_api();
-    $checkcontext['items'] = vocab_api::clean_returnvalue(
-        vocab_api::get_user_vocabs_returns(),
-        $vocabapi->get_user_vocabs($cmid, $stage, $force)
-    );
+    $bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
+    $checkcontext['items'] = $bm->get_vocabs($stage, $force);
 }
 
 $checkcontext['modelabels'] = [

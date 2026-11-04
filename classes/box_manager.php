@@ -123,4 +123,32 @@ class box_manager {
     public function get_total_due(): int {
         return array_sum(array_column($this->boxdata, 'due'));
     }
+
+    /**
+     * Returns all vocab items in a certain stage
+     *
+     * @param int $stage The number of the stage to be retrieved
+     * @param bool $force If true, all vocabs are returned - whether they are due or not
+     * @return array Array of vocabs with ID, front and back
+     */
+    public function get_vocabs(int $stage, bool $force = false): array {
+        global $DB;
+        $vh = $this->vocabhelper;
+
+        [$from, $params] = $vh->get_vocabs_sql($this->userid);
+        $query = "SELECT v.id AS id, front, back $from AND vd.stage = :stage";
+        $params['stage'] = $stage;
+
+        if ($force) {
+            [$duesql, $dueparams] = $vh->get_due_sql($stage);
+            $query .= "AND $duesql";
+            $params += $dueparams;
+        }
+
+        $records = $DB->get_records_sql($query, $params);
+        return array_map(
+            fn($item) => ['id' => (int) $item->id, 'front' => $item->front, 'back' =>$item->back],
+            array_values($records)
+        );
+    }
 }

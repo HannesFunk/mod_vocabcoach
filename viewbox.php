@@ -41,8 +41,8 @@ $PAGE->set_heading(get_string('list_pagetitle', 'mod_vocabcoach'));
 $PAGE->navbar->add(get_string('view_box_title', 'mod_vocabcoach', $stage));
 $PAGE->requires->js_call_amd('mod_vocabcoach/viewbox', 'init');
 
-$checkapi = new \mod_vocabcoach\external\vocab_api();
-$vocabarray = $checkapi->get_user_vocabs($cmid, $stage, true);
+$bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
+$vocabaray = $bm->get_vocabs($stage, $force);
 
 $templatecontext = [
     'fronttitle' => $moduleinstance->desc_front,

@@ -23,11 +23,7 @@
  */
 
 require(__DIR__ . '/../../config.php');
-global $PAGE, $OUTPUT, $DB, $USER;
 require_once(__DIR__ . '/lib.php');
-require_once(__DIR__ . '/classes/external/vocab_api.php');
-require_once(__DIR__ . '/classes/form/view_list_form.php');
-require_once(__DIR__ . '/classes/vocab_manager.php');
 
 if (!function_exists('str_contains')) {
     /**
@@ -44,7 +40,7 @@ if (!function_exists('str_contains')) {
 $id = required_param('id', PARAM_INT);
 $userid = $USER->id;
 $listid = required_param('listid', PARAM_INT);
-$listinfo = $DB->get_record('vocabcoach_lists', ['id' => $listid], 'title', MUST_EXIST);
+$list = new \mod_vocabcoach\local\vocablist($listid);
 
 $cm = get_coursemodule_from_id('vocabcoach', $id, 0, false, MUST_EXIST);
 $course = $DB->get_record('course', ['id' => $cm->course], '*', MUST_EXIST);
@@ -57,10 +53,10 @@ $PAGE->set_context($modulecontext);
 $PAGE->set_url('/mod/vocabcoach/viewlist.php');
 $PAGE->set_title(get_string('list_pagetitle', 'mod_vocabcoach'));
 $PAGE->set_heading(get_string('list_pagetitle', 'mod_vocabcoach'));
-$PAGE->navbar->add($listinfo->title);
+$PAGE->navbar->add($list->get('title'));
 
-$checkapi = new \mod_vocabcoach\external\vocab_api();
-$vocabarray = $checkapi->get_list_vocabs($listid);
+$lm = new \mod_vocabcoach\list_manager($list->get('id'), $list->get('cmid'));
+$vocabarray = $lm->get_vocabs();
 
 $mform = new view_list_form(
     null,
@@ -85,6 +81,6 @@ if ($mform->is_cancelled()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('viewlist_heading', 'mod_vocabcoach', $listinfo->title));
+echo $OUTPUT->heading(get_string('viewlist_heading', 'mod_vocabcoach', $list->get('title')));
 $mform->display();
 echo $OUTPUT->footer();

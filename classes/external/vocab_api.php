@@ -158,25 +158,6 @@ class vocab_api extends external_api {
     }
 
     /**
-     * Returns description of get_list_vocabs() parameters.
-     *
-     * @return external_function_parameters
-     */
-    public static function get_list_vocabs_parameters(): external_function_parameters {
-        return new external_function_parameters([
-            'listid' => new external_value(PARAM_INT, VALUE_REQUIRED),
-        ]);
-    }
-    /**
-     * Returns description of get_list_vocabs() result value.
-     *
-     * @return external_multiple_structure
-     */
-    public static function get_list_vocabs_returns(): external_multiple_structure {
-        return self::vocab_returns();
-    }
-
-    /**
      * Returns description of vocab_returns() result value.
      *
      * @return external_multiple_structure
@@ -189,28 +170,6 @@ class vocab_api extends external_api {
                 'back' => new external_value(PARAM_TEXT),
             ])
         );
-    }
-
-    /**
-     * Returns all vocab items on a list.
-     * @param int $listid
-     * @return array
-     * @throws \invalid_parameter_exception
-     */
-    public static function get_list_vocabs(int $listid): array {
-        self::validate_parameters(self::get_list_vocabs_parameters(), ['listid' => $listid]);
-
-        global $DB;
-
-        $query = "SELECT vocab.ID AS id, front, back FROM {vocabcoach_vocab} vocab
-            INNER JOIN {vocabcoach_list_vocabs} list_contains ON  list_contains.vocabID = vocab.ID
-            WHERE list_contains.listID = $listid;";
-        try {
-            $output = $DB->get_records_sql($query);
-            return array_values($output);
-        } catch (\dml_exception $e) {
-            return [];
-        }
     }
 
     /**

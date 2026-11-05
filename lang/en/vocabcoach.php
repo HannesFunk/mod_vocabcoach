@@ -218,6 +218,7 @@ $string['vocab'] = 'Word';
 $string['vocabcoach:addinstance'] = 'Add a new Vocab Coach activity';
 $string['vocabcoach:delete_lists'] = 'Delete vocabulary lists';
 $string['vocabcoach:distribute_lists'] = 'Distribute vocabulary lists to course';
+$string['vocabcoach:learn'] = 'Learn vocabulary and appear in class statistics';
 $string['vocabcoach:show_class_total_live'] = 'Show live updates of the number of total due vocab.';
 $string['vocabcoach:show_class_total'] = 'View total unrevised vocabulary in class';
 $string['vocabcoach:show_leaderboard'] = 'View leaderboard';

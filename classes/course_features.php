@@ -110,19 +110,12 @@ class course_features {
 
     /**
      * Get all students using the standard 'student' archetype role.
+     *
+     * @param int $groupid ID of a user group
      * @return array Array of user objects
-     * @throws \dml_exception
      */
-    public function get_student_users(): array {
-        global $DB;
-
-        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
-        if (!$studentrole) {
-            return [];
-        }
-
-        $coursecontext = $this->context->get_course_context();
-        return get_role_users($studentrole->id, $coursecontext, false, 'u.*');
+    public function get_student_users(int $groupid = 0): array {
+        return get_enrolled_users($this->context, 'mod/vocabcoach:learn', $groupid, 'u.*', null, 0, 0, true);
     }
 
     /**

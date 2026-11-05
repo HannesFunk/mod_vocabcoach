@@ -45,16 +45,10 @@ class send_due_notifications extends \core\task\scheduled_task {
         $cms = $DB->get_records_sql("SELECT cm.id AS cmid, cm.course, cm.instance
             FROM {course_modules} cm
             JOIN {modules} md ON md.id = cm.module
-            WHERE md.name = 'vocabcoach'");
+            WHERE md.name = 'vocabcoach' AND cm.visible = 1 AND cm.deletioninprogress = 0");
 
         if (empty($cms)) {
             mtrace('mod_vocabcoach: no course modules found.');
-            return;
-        }
-
-        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
-        if (!$studentrole) {
-            mtrace('mod_vocabcoach: role student not found.');
             return;
         }
 
@@ -82,11 +76,10 @@ class send_due_notifications extends \core\task\scheduled_task {
                 continue;
             }
 
-
-            $coursecontext = \context_course::instance($cm->course);
-            $students = get_role_users($studentrole->id, $coursecontext, false, 'u.*');
+            $modulecontext = \core\context\module::instance($cm->id);
+            $students = get_enrolled_users($modulecontext, 'mod/vocabcoach:learn', 0, 'u.*', null, 0, 0, true);
             if (empty($students)) {
-                mtrace('mod_vocabcoach: no students found in course ' . $cm->course);
+                mtrace('mod_vocabcoach: no learners found in course ' . $cm->course);
                 continue;
             }
 

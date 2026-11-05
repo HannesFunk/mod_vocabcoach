@@ -55,6 +55,12 @@ $PAGE->requires->css('/mod/vocabcoach/styles/boxes.css');
 $PAGE->requires->css('/mod/vocabcoach/styles/activity.css');
 $PAGE->requires->js_call_amd('mod_vocabcoach/view', 'init', [$cm->id, $USER->id]);
 
+$event = \mod_vocabcoach\event\course_module_viewed::create([
+    'objectid' =>  $moduleinstance->id,
+    'context' => $modulecontext
+]);
+$event->trigger();
+
 $boxmanager = new box_manager($cm->id, $USER->id);
 $boxdata = $boxmanager->get_box_details();
 

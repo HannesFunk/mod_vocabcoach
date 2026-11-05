@@ -36,6 +36,9 @@ $PAGE->set_title(format_string($course->fullname));
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->set_context($coursecontext);
 
+$event = \mod_vocabcoach\event\course_module_instance_list_viewed::create(['context' => $coursecontext]);
+$event->trigger();
+
 echo $OUTPUT->header();
 
 $modulenameplural = get_string('modulenameplural', 'mod_vocabcoach');
@@ -44,7 +47,7 @@ echo $OUTPUT->heading($modulenameplural);
 $vocabcoachs = get_all_instances_in_course('vocabcoach', $course);
 
 if (empty($vocabcoachs)) {
-    notice(get_string('no$vocabcoachinstances', 'mod_vocabcoach'), new moodle_url('/course/view.php', ['id' => $course->id]));
+    notice(get_string('novocabcoachinstances', 'mod_vocabcoach'), new moodle_url('/course/view.php', ['id' => $course->id]));
 }
 
 $table = new html_table();

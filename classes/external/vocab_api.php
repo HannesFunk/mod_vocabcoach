@@ -125,6 +125,7 @@ class vocab_api extends external_api {
 
         $context = \core\context\module::instance($cmid);
         self::validate_context($context);
+        require_capability('mod/vocabcoach:view', $context);
 
         $vm = new vocab_manager();
         $vm->delete_vocab_from_user($vocabid, $cmid, $USER->id);

@@ -167,7 +167,7 @@ class vocab_api extends external_api {
         $context = \core\context\module::instance($cmid);
         self::validate_context($context);
 
-        require_capability('mod/vocabcoach:show_class_total_live', $context);
+        require_capability('mod/vocabcoach:show_class_total', $context);
 
         $cf = new \mod_vocabcoach\course_features($context);
         return $cf->get_class_total();

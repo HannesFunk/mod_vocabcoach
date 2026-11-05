@@ -53,9 +53,9 @@ class delete_list extends external_api {
     }
 
     /**
-     * Deletes a list
-     * @param int $listid
-     * @param int $cmid
+     * Deletes a list.
+     * @param int $listid The ID of the list to be deleted.
+     * @param int $cmid The course module ID.
      */
     public static function execute(int $listid, int $cmid): void {
         global $DB, $USER;
@@ -67,8 +67,12 @@ class delete_list extends external_api {
         $context = \core\context\module::instance($cmid);
         self::validate_context($context);
 
-        $candelete = has_capability('mod/vocabcoach:delete_lists', $context);
         $list = new vocablist($listid);
+        if (!$list->get('cmid') == $cmid) {
+            throw new \core\exception\moodle_exception('listnotinactivity', 'mod_vocabcoach');
+        }
+
+        $candelete = has_capability('mod/vocabcoach:delete_lists', $context);
         $isowner = $list->get('createdby') === (int)$USER->id;
 
         if (!$candelete && !$isowner) {

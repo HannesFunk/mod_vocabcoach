@@ -128,7 +128,7 @@ class list_manager {
     }
 
     /**
-     * Adds all items on the list to the box of every user enrolled in the course.
+     * Adds all items on the list to the box of all learners in the course.
      *
      * @return void
      */
@@ -143,7 +143,7 @@ class list_manager {
 
         $vm = new vocab_manager();
 
-        $students = get_enrolled_users($this->context->get_course_context());
+        $students = get_enrolled_users($this->context->get_course_context(), 'mod/vocabcoach:learn');
         $transaction = $DB->start_delegated_transaction();
         try {
             foreach ($students as $student) {

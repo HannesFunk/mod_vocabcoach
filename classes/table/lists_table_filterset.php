@@ -19,14 +19,31 @@ namespace mod_vocabcoach\table;
 use core_table\local\filter\filterset;
 use core_table\local\filter\integer_filter;
 
+/**
+ * Filters for the table of vocab lists.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class lists_table_filterset extends filterset {
-
+    /**
+     * Returns the filters the table needs: the course module.
+     *
+     * @return array
+     */
     public function get_required_filters(): array {
         return [
             'cmid' => integer_filter::class,
         ];
     }
 
+    /**
+     * Returns the optional filters: whether to show only the user's own lists.
+     *
+     * @return array
+     */
     public function get_optional_filters(): array {
         return [
             'ownlists' => integer_filter::class,

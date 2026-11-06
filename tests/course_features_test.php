@@ -24,11 +24,6 @@
 
 namespace mod_vocabcoach;
 
-defined('MOODLE_INTERNAL') || die();
-
-global $CFG;
-require_once($CFG->dirroot . '/mod/vocabcoach/classes/course_features.php');
-
 /**
  * Test class for course_features.
  *

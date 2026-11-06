@@ -150,7 +150,7 @@ class user_preferences {
      * @param stdClass $data New preferences
      * @return void
      */
-    private function update_preference (stdClass $data): void {
+    private function update_preference(stdClass $data): void {
         global $DB;
         $existing = $this->get_record('id');
 

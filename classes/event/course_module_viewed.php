@@ -16,12 +16,30 @@
 
 namespace mod_vocabcoach\event;
 
+/**
+ * Event triggered when a user views the activity.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class course_module_viewed extends \core\event\course_module_viewed {
+    /**
+     * Sets the table of the viewed object.
+     *
+     * @return void
+     */
     protected function init() {
         $this->data['objecttable'] = 'vocabcoach';
         parent::init();
     }
 
+    /**
+     * Maps the object id for backup and restore.
+     *
+     * @return array
+     */
     public static function get_objectid_mapping() {
         return ['db' => 'vocabcoach', 'restore' => 'vocabcoach'];
     }

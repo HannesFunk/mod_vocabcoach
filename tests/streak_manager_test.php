@@ -24,11 +24,6 @@
 
 namespace mod_vocabcoach;
 
-defined('MOODLE_INTERNAL') || die();
-
-global $CFG;
-require_once($CFG->dirroot . '/mod/vocabcoach/classes/streak_manager.php');
-
 /**
  * Test class for streak_manager.
  *
@@ -75,7 +70,7 @@ final class streak_manager_test extends \advanced_testcase {
         ]);
     }
 
-   /**
+    /**
      * Data provider for test_update_streak_rules.
      *
      * Times are relative strings for strtotime(), evaluated when the test runs.

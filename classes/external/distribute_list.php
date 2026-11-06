@@ -37,7 +37,6 @@ class distribute_list extends external_api {
      *
      * @return external_function_parameters
      */
-
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
                 'listid' => new external_value(PARAM_INT, 'ID of the list', VALUE_REQUIRED),

@@ -21,11 +21,28 @@ use core\context\module;
 use core\exception\moodle_exception;
 use mod_vocabcoach\local\vocablist;
 
+/**
+ * Reads, edits and distributes the vocab items of a list.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class list_manager {
+    /** @var vocablist The list being managed. */
     private vocablist $list;
+    /** @var module The context of the activity the list belongs to. */
     private module $context;
 
-    public function __construct (int $listid, int $cmid) {
+    /**
+     * Loads a list and checks that it belongs to the activity.
+     *
+     * @param int $listid ID of the list.
+     * @param int $cmid Course module ID of the activity.
+     * @throws moodle_exception If the list belongs to a different activity.
+     */
+    public function __construct(int $listid, int $cmid) {
         $list = new vocablist($listid);
         $context = module::instance($cmid);
 
@@ -37,10 +54,15 @@ class list_manager {
         $this->context = $context;
     }
 
+    /**
+     * Returns the vocab items on the list.
+     *
+     * @return array[] Items with id, front and back.
+     */
     public function get_vocabs(): array {
         global $DB;
         $query = "SELECT vocab.id AS id, front, back FROM {vocabcoach_vocab} vocab
-            JOIN {vocabcoach_list_vocabs} lc ON lc.vocabid = vocab.id 
+            JOIN {vocabcoach_list_vocabs} lc ON lc.vocabid = vocab.id
             WHERE lc.listid = :listid";
         $params = ['listid' => $this->list->get('id')];
 
@@ -55,10 +77,21 @@ class list_manager {
         );
     }
 
+    /**
+     * Returns the list record.
+     *
+     * @return vocablist
+     */
     public function get_list(): vocablist {
         return $this->list;
     }
 
+    /**
+     * Replaces the items on the list with the given ones, adding new and removing missing items.
+     *
+     * @param array[] $vocabs Items with front and back.
+     * @return void
+     */
     public function set_vocabs(array $vocabs): void {
         global $DB;
         $listid = $this->list->get('id');
@@ -94,6 +127,11 @@ class list_manager {
         }
     }
 
+    /**
+     * Adds all items on the list to the box of every user enrolled in the course.
+     *
+     * @return void
+     */
     public function distribute_to_students(): void {
         global $DB;
         $cmid = $this->context->instanceid;

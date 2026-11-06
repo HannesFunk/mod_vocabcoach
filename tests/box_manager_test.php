@@ -24,11 +24,6 @@
 
 namespace mod_vocabcoach;
 
-defined('MOODLE_INTERNAL') || die();
-
-global $CFG;
-require_once($CFG->dirroot . '/mod/vocabcoach/classes/box_manager.php');
-
 /**
  * Test class for box_manager.
  *

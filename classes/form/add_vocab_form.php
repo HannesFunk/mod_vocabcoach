@@ -130,8 +130,10 @@ class add_vocab_form extends \moodleform {
             'vocabsfieldid' => $vocabsfieldid,
         ];
 
-        $mform->addElement('html',
-            $OUTPUT->render_from_template('mod_vocabcoach/addvocab', ['propsjson' => json_encode($context)]));
+        $mform->addElement(
+            'html',
+            $OUTPUT->render_from_template('mod_vocabcoach/addvocab', ['propsjson' => json_encode($context)])
+        );
 
         $this->add_action_buttons();
     }

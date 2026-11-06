@@ -18,13 +18,27 @@ namespace mod_vocabcoach\local;
 
 use core\persistent;
 
+/**
+ * Persistent for a vocab item, a pair of front and back text shared by all users and lists.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class vocab extends persistent {
+    /** @var string Database table. */
     const string TABLE = 'vocabcoach_vocab';
 
+    /**
+     * Defines the properties of a vocab item.
+     *
+     * @return array
+     */
     protected static function define_properties() {
         return [
             'front' => [
-                'type' => PARAM_TEXT
+                'type' => PARAM_TEXT,
             ],
             'back' => [
                 'type' => PARAM_TEXT,

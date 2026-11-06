@@ -16,6 +16,13 @@
 
 namespace mod_vocabcoach\event;
 
+/**
+ * Event triggered when a user views the list of all activities of this type in a course.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class course_module_instance_list_viewed extends \core\event\course_module_instance_list_viewed {
-
 }

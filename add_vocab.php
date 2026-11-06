@@ -88,7 +88,7 @@ if ($mform->is_cancelled()) {
     global $USER;
     $userid = $USER->id;
     $redirect = true;
-    $vocabmanager = new vocab_manager($userid);
+    $vocabmanager = new vocab_manager();
 
     $vocabarray = json_decode($formdata->vocabs, true);
 

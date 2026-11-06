@@ -16,15 +16,12 @@
 
 namespace mod_vocabcoach\external;
 
-use core\exception\required_capability_exception;
 use core_external\external_api;
 use core_external\external_description;
 use core_external\external_function_parameters;
 use core_external\external_value;
-use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use mod_vocabcoach\vocab_manager;
-use mod_vocabcoach\vocabhelper;
 
 /**
  * Check-Vocab-API. Manages all interactions with the vocab database.

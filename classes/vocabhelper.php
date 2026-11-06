@@ -86,6 +86,15 @@ class vocabhelper {
         }
     }
 
+    /**
+     * Returns the SQL condition that selects the due items of one box.
+     *
+     * The condition does not filter on the stage itself; the caller adds that.
+     *
+     * @param int $stage The box.
+     * @return array The SQL fragment on alias vd, and its named parameters.
+     * @throws \invalid_parameter_exception If the box does not exist.
+     */
     public function get_due_sql(int $stage): array {
         if (!array_key_exists($stage, $this->boxtimes)) {
             throw new \invalid_parameter_exception('Invalid stage: ' . $stage);
@@ -94,10 +103,15 @@ class vocabhelper {
         $key = 'duetime' . $stage;
         return [
             "vd.lastchecked < :$key",
-            [$key => $this->old_timestamp($this->boxtimes[$stage])]
+            [$key => $this->old_timestamp($this->boxtimes[$stage])],
         ];
     }
 
+    /**
+     * Returns the SQL condition that selects due items across all boxes.
+     *
+     * @return array The SQL fragment on alias vd, and its named parameters.
+     */
     public function get_due_sql_all(): array {
         $clauses = [];
         $params = [];
@@ -110,6 +124,14 @@ class vocabhelper {
         return [$sql, $params];
     }
 
+    /**
+     * Returns the FROM and WHERE part of a query over a user's vocab items in this activity.
+     *
+     * Joins the vocab table, so orphaned vocabdata rows are left out. Aliases are vd and v.
+     *
+     * @param int $userid ID of the user.
+     * @return array The SQL fragment, and its named parameters.
+     */
     public function get_vocabs_sql(int $userid): array {
         $sql = " FROM {vocabcoach_vocabdata} vd
                  JOIN {vocabcoach_vocab} v ON v.id = vd.vocabid

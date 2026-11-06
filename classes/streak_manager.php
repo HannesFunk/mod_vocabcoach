@@ -83,6 +83,12 @@ class streak_manager
         }
     }
 
+    /**
+     * Whether a streak has already been extended today.
+     *
+     * @param object|null $streak The streak record, or null if the user has none.
+     * @return bool
+     */
     public static function is_active(object|null $streak): bool {
         if (!$streak || $streak->streak == 0) {
             return false;

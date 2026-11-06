@@ -23,6 +23,14 @@ use core_external\external_value;
 use mod_vocabcoach\local\vocablist;
 use mod_vocabcoach\vocab_manager;
 
+/**
+ * External function to add all vocab items of a list to the current user's box.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class add_list_vocabs_to_user extends external_api {
     /**
      * Returns description of add_list_to_user() parameters.

@@ -69,7 +69,7 @@ $mform = new view_list_form(
 if ($mform->is_cancelled()) {
     redirect(new moodle_url('/mod/vocabcoach/lists.php', ['id' => $id]));
 } else if ($formdata = $mform->get_data()) {
-    $vm = new \mod_vocabcoach\vocab_manager($userid);
+    $vm = new \mod_vocabcoach\vocab_manager();
     foreach (array_keys((array) $formdata) as $key) {
         if (!str_contains($key, "vocab-")) {
             continue;

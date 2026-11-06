@@ -23,12 +23,29 @@ use core_table\local\filter\filterset;
 use core_table\sql_table;
 use moodle_url;
 
+/**
+ * Dynamic table of the vocab lists in an activity.
+ *
+ * @package   mod_vocabcoach
+ * @copyright 2026 onwards, Johannes Funk
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author    Johannes Funk
+ */
 class lists_table extends sql_table implements dynamic {
+    /** @var int Course module ID of the activity. */
     protected int $cmid;
+    /** @var context The module context. */
     protected context $context;
+    /** @var bool Whether the user may edit and delete lists of other users. */
     protected bool $caneditall;
+    /** @var bool Whether the user may distribute lists to all students. */
     protected bool $candistribute;
 
+    /**
+     * Sets up the columns and headers.
+     *
+     * @param string $uniqueid Unique ID of the table.
+     */
     public function __construct($uniqueid) {
         parent::__construct($uniqueid);
 
@@ -55,18 +72,39 @@ class lists_table extends sql_table implements dynamic {
         $this->set_attribute('id', 'vocabcoach-lists');
     }
 
+    /**
+     * Returns the module context.
+     *
+     * @return context
+     */
     public function get_context(): context {
         return $this->context;
     }
 
+    /**
+     * Whether the current user may load the table.
+     *
+     * @return bool
+     */
     public function has_capability(): bool {
         return has_capability('mod/vocabcoach:view', $this->context);
     }
 
+    /**
+     * Sets the base URL to the lists page of the activity.
+     *
+     * @return void
+     */
     public function guess_base_url(): void {
         $this->baseurl = new \moodle_url('/mod/vocabcoach/lists.php', ['id' => $this->cmid]);
     }
 
+    /**
+     * Applies the filters and builds the query: public lists plus the user's own private ones.
+     *
+     * @param filterset $filterset The filters to apply.
+     * @return void
+     */
     public function set_filterset(filterset $filterset): void {
         global $USER;
 
@@ -75,7 +113,6 @@ class lists_table extends sql_table implements dynamic {
 
         $this->caneditall = has_capability('mod/vocabcoach:delete_lists', $this->context);
         $this->candistribute = has_capability('mod/vocabcoach:distribute_lists', $this->context);
-
 
         $namesql = \core_user\fields::for_name()->get_sql('u');
 
@@ -99,6 +136,12 @@ class lists_table extends sql_table implements dynamic {
         parent::set_filterset($filterset);
     }
 
+    /**
+     * Renders the title as a link to the list, with a lock icon for private lists.
+     *
+     * @param \stdClass $row The list row.
+     * @return string HTML.
+     */
     public function col_title($row) {
         global $OUTPUT;
 
@@ -113,10 +156,22 @@ class lists_table extends sql_table implements dynamic {
         return $icon . $link;
     }
 
+    /**
+     * Renders the full name of the list's creator.
+     *
+     * @param \stdClass $row The list row.
+     * @return string
+     */
     public function col_creator($row) {
         return fullname($row);
     }
 
+    /**
+     * Renders the action menu for a list.
+     *
+     * @param \stdClass $row The list row.
+     * @return string HTML.
+     */
     public function col_actions($row) {
         global $USER, $OUTPUT;
         $editable = $this->caneditall || (int) $row->createdby === (int)$USER->id;
@@ -126,8 +181,8 @@ class lists_table extends sql_table implements dynamic {
             'id' => $row->id,
             'editable' => $editable,
             'distributable' => $this->candistribute,
-            'url_pdf_export' => new moodle_url('/mod/vocabcoach/export.php',  [...$cmidlistparams, 'dataformat' => 'pdf']),
-            'url_csv_export' => new moodle_url('/mod/vocabcoach/export.php',  [...$cmidlistparams, 'dataformat' => 'csv']),
+            'url_pdf_export' => new moodle_url('/mod/vocabcoach/export.php', [...$cmidlistparams, 'dataformat' => 'pdf']),
+            'url_csv_export' => new moodle_url('/mod/vocabcoach/export.php', [...$cmidlistparams, 'dataformat' => 'csv']),
             'url_check' => new moodle_url('/mod/vocabcoach/check.php', $cmidlistparams),
             'url_edit' => new moodle_url('/mod/vocabcoach/check.php', $cmidlistparams),
         ];

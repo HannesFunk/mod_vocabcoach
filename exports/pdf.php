@@ -168,7 +168,6 @@ $tableheaders = [$descfront, $descback];
 if (isset($_GET['listid'])) {
     $checkapi = new \mod_vocabcoach\external\vocab_api();
     $data = $checkapi->get_list_vocabs($_GET['listid']);
-
 } else if (isset($_GET['userid'])) {
     $bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
     $data = $bm->get_vocabs($stage, $force);

@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle Course Rollover Plugin
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,11 +12,9 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_vocabcoach;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Box manager class. Manages the vocab boxes for a user.
@@ -85,7 +83,7 @@ class box_manager {
 
             $row->status = self::compute_box_status($row->due, $row->total);
             $row->nextdue = $row->due === 0
-                ?  $vh->compute_due_time_string($row->oldest, $i)
+                ? $vh->compute_due_time_string($row->oldest, $i)
                 : get_string('duetime_now', 'mod_vocabcoach');
         }
         ksort($rows);
@@ -147,7 +145,7 @@ class box_manager {
 
         $records = $DB->get_records_sql($query, $params);
         return array_map(
-            fn($item) => ['id' => (int) $item->id, 'front' => $item->front, 'back' =>$item->back],
+            fn($item) => ['id' => (int) $item->id, 'front' => $item->front, 'back' => $item->back],
             array_values($records)
         );
     }

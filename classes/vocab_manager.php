@@ -1,5 +1,5 @@
 <?php
-// This file is part of Moodle Course Rollover Plugin
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -12,13 +12,12 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_vocabcoach;
 
 use dml_exception;
 use mod_vocabcoach\local\vocab;
-use stdClass;
 
 /**
  * Vocab-Manager. Manages database-user interactions.
@@ -29,13 +28,6 @@ use stdClass;
  * @author    Johannes Funk
  */
 class vocab_manager {
-    /**
-     * Construct the class.
-     * @param int $userid
-     */
-    public function __construct() {
-    }
-
     /**
      * Inserts a new vocab item into the database.
      *
@@ -74,6 +66,14 @@ class vocab_manager {
         }
     }
 
+    /**
+     * Returns the vocab item with the given front and back, creating it if it does not exist yet.
+     *
+     * @param string $front Text on the front of the card.
+     * @param string $back Text on the back of the card.
+     * @return vocab The existing or newly created vocab item.
+     * @throws \core\exception\moodle_exception If front or back is longer than 255 characters.
+     */
     public function get_or_create_vocab(string $front, string $back): vocab {
         global $USER;
 
@@ -85,7 +85,6 @@ class vocab_manager {
         if ($existing) {
             return $existing;
         }
-
 
         $newvocab = [
             'front' => $front,
@@ -151,6 +150,14 @@ class vocab_manager {
         self::add_vocab_ids_to_user($ids, $cmid, $userid);
     }
 
+    /**
+     * Puts vocab items into a user's first box, skipping items the user already has.
+     *
+     * @param int[] $vocabids IDs of the vocab items to add.
+     * @param int $cmid Course module ID.
+     * @param int $userid ID of the user whose box receives the items.
+     * @return void
+     */
     public function add_vocab_ids_to_user(array $vocabids, int $cmid, $userid): void {
         global $DB;
 
@@ -262,6 +269,15 @@ class vocab_manager {
         return $count > 0;
     }
 
+    /**
+     * Removes a vocab item from a user's box.
+     *
+     * @param int $vocabid ID of the vocab item.
+     * @param int $cmid Course module ID.
+     * @param int $userid ID of the user.
+     * @return void
+     * @throws dml_exception If the user does not have the item.
+     */
     public function delete_vocab_from_user(int $vocabid, int $cmid, int $userid): void {
         global $DB;
 
@@ -275,6 +291,17 @@ class vocab_manager {
         $DB->delete_records('vocabcoach_vocabdata', ['id' => $item->id]);
     }
 
+    /**
+     * Replaces a vocab item in a user's box with one that has the new text, keeping its box and check time.
+     *
+     * @param int $vocabid ID of the vocab item to replace.
+     * @param string $front New text on the front of the card.
+     * @param string $back New text on the back of the card.
+     * @param int $cmid Course module ID.
+     * @param int $userid ID of the user.
+     * @return local\vocab The vocab item now in the user's box.
+     * @throws dml_exception If the user does not have the original item.
+     */
     public function edit_user_vocab(int $vocabid, string $front, string $back, int $cmid, int $userid): local\vocab {
         global $DB;
         $newvocab = self::get_or_create_vocab($front, $back);

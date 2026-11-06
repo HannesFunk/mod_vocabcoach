@@ -23,8 +23,6 @@
  * @author    Johannes Funk
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Upgrade the mod_vocabcoach database schema.
  *

@@ -92,7 +92,7 @@ class send_due_notifications extends \core\task\scheduled_task {
                         continue;
                     }
 
-                    $sql = "SELECT COUNT(*) 
+                    $sql = "SELECT COUNT(*)
                             FROM {vocabcoach_vocabdata} vd
                             JOIN {vocabcoach_vocab} v
                             ON v.id = vd.vocabid

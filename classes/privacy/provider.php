@@ -31,10 +31,23 @@ use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\contextlist;
 use core_privacy\local\request\userlist;
 
+/**
+ * Privacy provider for mod_vocabcoach.
+ *
+ * @package    mod_vocabcoach
+ * @copyright  2026 Johannes Funk
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class provider implements
     \core_privacy\local\metadata\provider,
-    \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
+    /**
+     * Describes the personal data the plugin stores and sends.
+     *
+     * @param collection $collection The collection to add the metadata to.
+     * @return collection The updated collection.
+     */
     public static function get_metadata(collection $collection): collection {
         $collection->add_database_table(
             'vocabcoach_vocabdata',
@@ -101,6 +114,12 @@ class provider implements
         return $collection;
     }
 
+    /**
+     * Deletes the data of all users in a context.
+     *
+     * @param \context $context The context to delete the data in.
+     * @return void
+     */
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
 
@@ -117,10 +136,22 @@ class provider implements
     }
 
 
+    /**
+     * Exports a user's data in the approved contexts.
+     *
+     * @param approved_contextlist $contextlist The approved contexts to export for.
+     * @return void
+     */
     public static function export_user_data(approved_contextlist $contextlist) {
         // TODO: Implement export_user_data() method.
     }
 
+    /**
+     * Returns the contexts that hold data of a user.
+     *
+     * @param int $userid ID of the user.
+     * @return contextlist The contexts with data of the user.
+     */
     public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new contextlist();
 
@@ -152,6 +183,12 @@ class provider implements
         return $contextlist;
     }
 
+    /**
+     * Adds the users who have data in the userlist's context.
+     *
+     * @param userlist $userlist The userlist to add the users to.
+     * @return void
+     */
     public static function get_users_in_context(userlist $userlist) {
         $context = $userlist->get_context();
         if (!$context instanceof \context_module) {
@@ -171,6 +208,12 @@ class provider implements
         $userlist->add_from_sql('usermodified', $sql, $params);
     }
 
+    /**
+     * Deletes a user's data in the approved contexts.
+     *
+     * @param approved_contextlist $contextlist The approved contexts to delete in.
+     * @return void
+     */
     public static function delete_data_for_user(approved_contextlist $contextlist) {
         global $DB;
         $userid = $contextlist->get_user()->id;
@@ -207,6 +250,12 @@ class provider implements
         }
     }
 
+    /**
+     * Deletes the data of several users in one context.
+     *
+     * @param approved_userlist $userlist The approved users and their context.
+     * @return void
+     */
     public static function delete_data_for_users(approved_userlist $userlist) {
         // TODO: Implement delete_data_for_users() method.
     }

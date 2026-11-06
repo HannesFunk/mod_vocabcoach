@@ -16,12 +16,6 @@
 
 namespace mod_vocabcoach\external;
 
-defined('MOODLE_INTERNAL') || die();
-
-global $CFG;
-require_once("{$CFG->libdir}/externallib.php");
-require_once(__DIR__ . '/../user_preferences.php');
-
 use core_external\external_description;
 use core_external\external_function_parameters;
 use core_external\external_api;

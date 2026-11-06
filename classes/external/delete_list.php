@@ -72,7 +72,7 @@ class delete_list extends external_api {
             throw new \core\exception\moodle_exception('listnotinactivity', 'mod_vocabcoach');
         }
 
-        $candelete = has_capability('mod/vocabcoach:delete_lists', $context);
+        $candelete = has_capability('mod/vocabcoach:deletelists', $context);
         $isowner = $list->get('createdby') === (int)$USER->id;
 
         if (!$candelete && !$isowner) {

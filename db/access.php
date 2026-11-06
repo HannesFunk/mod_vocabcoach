@@ -46,7 +46,7 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'mod/vocabcoach:delete_lists' => [
+    'mod/vocabcoach:deletelists' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -55,7 +55,7 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'mod/vocabcoach:distribute_lists' => [
+    'mod/vocabcoach:distributelists' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -64,7 +64,7 @@ $capabilities = [
             'manager' => CAP_ALLOW,
         ],
     ],
-    'mod/vocabcoach:show_class_total' => [
+    'mod/vocabcoach:showclasstotal' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -72,7 +72,7 @@ $capabilities = [
             'editingteacher' => CAP_ALLOW,
             'manager' => CAP_ALLOW,
         ],
-    ], 'mod/vocabcoach:show_leaderboard' => [
+    ], 'mod/vocabcoach:showleaderboard' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -81,7 +81,7 @@ $capabilities = [
             'manager' => CAP_ALLOW,
             'student' => CAP_ALLOW,
         ],
-    ], 'mod/vocabcoach:show_class_total_live' => [
+    ], 'mod/vocabcoach:showclasstotallive' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [

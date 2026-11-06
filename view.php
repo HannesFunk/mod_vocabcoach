@@ -86,16 +86,16 @@ echo $OUTPUT->render_from_template('mod_vocabcoach/view', (object) $templatecont
 
 $cf = new \mod_vocabcoach\course_features($modulecontext);
 
-if (has_capability('mod/vocabcoach:show_class_total', $modulecontext)) {
+if (has_capability('mod/vocabcoach:showclasstotal', $modulecontext)) {
     $total = $cf->get_class_total();
     if ($total == -1) {
         $total = "-";
     }
-    $canliveupdate = has_capability('mod/vocabcoach:show_class_total_live', $modulecontext);
+    $canliveupdate = has_capability('mod/vocabcoach:showclasstotallive', $modulecontext);
     echo $OUTPUT->render_from_template('mod_vocabcoach/class-total', (object)['total' => $total, 'liveupdate' => $canliveupdate]);
 }
 
-if (has_capability('mod/vocabcoach:show_leaderboard', $modulecontext)) {
+if (has_capability('mod/vocabcoach:showleaderboard', $modulecontext)) {
     $leaderboarddata = $cf->get_leaderboard($USER->id);
     if (!empty($leaderboarddata)) {
         echo $OUTPUT->render_from_template('mod_vocabcoach/leaderboard', (object) ['leaders' => $leaderboarddata]);

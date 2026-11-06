@@ -59,7 +59,7 @@ class distribute_list extends external_api {
 
         $context = \core\context\module::instance($cmid);
         self::validate_context($context);
-        require_capability('mod/vocabcoach:distribute_lists', $context);
+        require_capability('mod/vocabcoach:distributelists', $context);
 
         $lm = new list_manager($listid, $cmid);
         $lm->distribute_to_students();

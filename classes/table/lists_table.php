@@ -111,8 +111,8 @@ class lists_table extends sql_table implements dynamic {
         $this->cmid = $filterset->get_filter('cmid')->current();
         $this->context = \core\context\module::instance($this->cmid);
 
-        $this->caneditall = has_capability('mod/vocabcoach:delete_lists', $this->context);
-        $this->candistribute = has_capability('mod/vocabcoach:distribute_lists', $this->context);
+        $this->caneditall = has_capability('mod/vocabcoach:deletelists', $this->context);
+        $this->candistribute = has_capability('mod/vocabcoach:distributelists', $this->context);
 
         $namesql = \core_user\fields::for_name()->get_sql('u');
 

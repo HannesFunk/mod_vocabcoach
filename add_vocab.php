@@ -59,7 +59,7 @@ $formparameters = [
 if ($listid) {
     $list = new vocablist($listid);
     $userisowner = $list->get('createdby') === (int) $USER->id;
-    $canedit = has_capability('mod/vocabcoach:delete_lists', $modulecontext) || $userisowner;
+    $canedit = has_capability('mod/vocabcoach:deletelists', $modulecontext) || $userisowner;
     if (!$canedit) {
         redirect(
             new moodle_url('/mod/vocabcoach/view.php', ['id' => $cm->id]),
@@ -130,7 +130,7 @@ if ($mform->is_cancelled()) {
     }
 
     if ($formdata->list_distribute_now) {
-        if (has_capability('mod/vocabcoach:distribute_lists', $modulecontext)) {
+        if (has_capability('mod/vocabcoach:distributelists', $modulecontext)) {
             $lm = new \mod_vocabcoach\list_manager($listid, $cmid);
             $lm->distribute_to_students();
         } else {

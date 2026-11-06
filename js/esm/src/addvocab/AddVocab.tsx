@@ -13,13 +13,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-import {NotificationModule, Vocab, VocabDraft} from '../types';
+import {Vocab, VocabDraft} from '../types';
 import {useEffect, useState} from "react";
-import MoodleString from "@moodle/lms/core/String";
 import {VocabRow} from "./VocabRow";
-import {addVocabsToList, addVocabsToUser} from "@moodle/lms/mod_vocabcoach/repository";
-import {requireAsync} from "@moodle/lms/core/amd";
-import {isMoodleAjaxError} from "@moodle/lms/core/ajax";
 import Log from "@moodle/lms/core/log";
 
 type AddVocabProps = {

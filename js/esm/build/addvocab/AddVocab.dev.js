@@ -36,14 +36,14 @@ function AddVocab({ vocabs, cmid, listid, placeholders, vocabsfieldid }) {
       false,
       {
         fileName: "public/mod/vocabcoach/js/esm/src/addvocab/AddVocab.tsx",
-        lineNumber: 58,
+        lineNumber: 54,
         columnNumber: 17
       },
       this
     )
   ) }, void 0, false, {
     fileName: "public/mod/vocabcoach/js/esm/src/addvocab/AddVocab.tsx",
-    lineNumber: 55,
+    lineNumber: 51,
     columnNumber: 9
   }, this);
   function handleVocabChange(key, field, value) {

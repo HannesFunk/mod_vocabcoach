@@ -86,7 +86,7 @@ function CheckCard({ vocab, mode, onAnswer, buttonLabels }) {
       /* @__PURE__ */ jsxDEV(
         "button",
         {
-          id: "check-button-no",
+          id: "check-button-yes",
           className: "btn btn-secondary",
           onClick: () => onAnswer(true),
           children: buttonLabels.yes

@@ -47,7 +47,7 @@ echo $OUTPUT->heading($modulenameplural);
 $vocabcoachs = get_all_instances_in_course('vocabcoach', $course);
 
 if (empty($vocabcoachs)) {
-    notice(get_string('novocabcoachinstances', 'mod_vocabcoach'), new moodle_url('/course/view.php', ['id' => $course->id]));
+    notice(get_string('noinstances', 'error', 'vocabcoach'), new moodle_url('/course/view.php', ['id' => $course->id]));
 }
 
 $table = new html_table();

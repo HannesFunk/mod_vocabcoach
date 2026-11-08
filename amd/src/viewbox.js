@@ -6,28 +6,46 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {removeVocabFromUserAJAX} from "./repository";
+import {deleteVocabFromUserAJAX} from "./repository";
+import Notification from 'core/notification';
+
+const Selectors = {
+    actions: {
+        removeVocab: '[data-action="mod_vocabcoach/delete_vocab_from_user"]'
+    }
+};
 
 /**
  * Registers the click handler that removes a vocabulary item from the user's box.
- *
- * The handler is delegated on the document, so it also covers rows added after init.
+ * @param {String} cmid The course module id.
  */
-export function init() {
+export function init(cmid) {
     document.addEventListener('click', e => {
-       if (e.target.closest(Selectors.actions.removeVocab)) {
-           let dataid = e.target.closest(Selectors.actions.removeVocab).getAttribute('data-dataid');
-            removeVocabFromUserAJAX(dataid).then(
-                () => {
-                    e.target.closest('tr').remove();
-                }
-            );
+        if (!(e.target instanceof Element)) {
+            return;
+        }
+        const button = e.target.closest(Selectors.actions.removeVocab);
+        if (button) {
+            removeVocab(button, cmid);
        }
     });
 }
 
-const Selectors = {
-    actions: {
-        removeVocab: '[data-action="mod_vocabcoach/remove_vocab_from_user"]'
+/**
+ * Removes a vocabulary item from the user's box.
+ *
+ * @param {Element} button The delete button that was cliked.
+ * @param {Number} cmid The course module id.
+ * @returns {Promise<Object>} Resolves with a success flag.
+ */
+async function removeVocab(button, cmid) {
+    button.disabled = true;
+    try {
+        await deleteVocabFromUserAJAX(Number(button.dataset.vocabid), cmid);
+        button.closest('tr').remove();
+    } catch (err) {
+        button.disabled = false;
+        await Notification.exception(err);
     }
-};
+}
+

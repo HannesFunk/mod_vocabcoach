@@ -65,15 +65,18 @@ export const distributeListAJAX = (
 /**
  * Removes a vocabulary item from the user's box.
  *
- * @param {Number} dataid The id of the user's vocabulary record.
+ * @param {Number} vocabid The id of the vocab item to be deleted from the user.
+ * @param {Number} cmid The course module id.
  * @returns {Promise<Object>} Resolves with a success flag.
  */
-export const removeVocabFromUserAJAX = (
-    dataid) =>
+export const deleteVocabFromUserAJAX = (
+    vocabid,
+    cmid) =>
     fetchMany([{
-        methodname: 'mod_vocabcoach_remove_vocab_from_user',
+        methodname: 'mod_vocabcoach_delete_vocab_from_user',
         args: {
-            'dataid': dataid
+            vocabid,
+            cmid
         },
     }])[0];
 

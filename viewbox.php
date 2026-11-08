@@ -39,15 +39,15 @@ $PAGE->set_url('/mod/vocabcoach/viewbox.php', ['id' => $cmid, 'stage' => $stage]
 $PAGE->set_title(get_string('list_pagetitle', 'mod_vocabcoach'));
 $PAGE->set_heading(get_string('list_pagetitle', 'mod_vocabcoach'));
 $PAGE->navbar->add(get_string('view_box_title', 'mod_vocabcoach', $stage));
-$PAGE->requires->js_call_amd('mod_vocabcoach/viewbox', 'init');
+$PAGE->requires->js_call_amd('mod_vocabcoach/viewbox', 'init', [$cmid]);
 
 $bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
-$vocabaray = $bm->get_vocabs($stage, $force);
+$vocabs = $bm->get_vocabs($stage, true);
 
 $templatecontext = [
     'fronttitle' => $moduleinstance->desc_front,
     'backtitle' => $moduleinstance->desc_back,
-    'vocabs' => $vocabarray,
+    'vocabs' => $vocabs,
 ];
 
 echo $OUTPUT->header();

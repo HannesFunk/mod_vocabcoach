@@ -25,15 +25,14 @@
 
 
 require(__DIR__ . '/../../../config.php');
-require_once('../../../lib/tcpdf/tcpdf.php');
+require_once($CFG->libdir . '/pdflib.php');
 
-defined('MOODLE_INTERNAL') || die();
 require_login();
 
 /**
  * _pdf class. Creates a PDF
  */
-class _pdf extends TCPDF {
+class _pdf extends pdf {
     /**
      * Include a coloured table
      * @param array $headers
@@ -63,8 +62,8 @@ class _pdf extends TCPDF {
         $fill = true;
         foreach ($data as $vocab) {
             // Calculate row height based on content.
-            $frontheight = $this->getStringHeight($w[0], $vocab->front);
-            $backheight = $this->getStringHeight($w[1], $vocab->back);
+            $frontheight = $this->getStringHeight($w[0], $vocab['front']);
+            $backheight = $this->getStringHeight($w[1], $vocab['back']);
             $rowheight = max($frontheight, $backheight, 0, 5);
 
             // Check if we need a page break before this row.
@@ -80,7 +79,7 @@ class _pdf extends TCPDF {
             $this->MultiCell(
                 $w[0],
                 $rowheight,
-                $vocab->front,
+                $vocab['front'],
                 0,
                 'L',
                 $fill,
@@ -99,7 +98,7 @@ class _pdf extends TCPDF {
             $this->MultiCell(
                 $w[1],
                 $rowheight,
-                $vocab->back,
+                $vocab['back'],
                 0,
                 'L',
                 $fill,
@@ -145,19 +144,15 @@ $createdfor = get_string('pdf_created_for', 'mod_vocabcoach', [
     'date' => userdate(time(), get_string('strftimedate', 'langconfig')),
 ]);
 
-if (isset($_GET['listid'])) {
-    $list = $DB->get_record('vocabcoach_lists', ['id' => $_GET['listid']]);
-    $header = $list->title . ' (' . $list->book . ', ' . $list->unit . '). ' . $createdfor;
-    $pdf->SetHeaderData('', 0, get_string('vocablist', 'mod_vocabcoach'), $header);
-} else if (isset($_GET['userid'])) {
-    $header = $createdfor;
-    $pdf->SetHeaderData('', 0, get_string('pdf_title_box', 'mod_vocabcoach', $_GET['stage']), $header);
-}
+$stage = required_param('stage', PARAM_INT);
+$cmid = required_param('cmid', PARAM_INT);
+
+$header = $createdfor;
+$pdf->SetHeaderData('', 0, get_string('pdf_title_box', 'mod_vocabcoach'), $stage, $header);
 
 $pdf->SetFont('helvetica', '', 12);
 $pdf->AddPage();
 
-$cmid = required_param('cmid', PARAM_INT);
 $cm = get_coursemodule_from_id('vocabcoach', $cmid, 0, false, MUST_EXIST);
 $instanceinfo = $DB->get_record('vocabcoach', ['id' => $cm->instance], '*');
 $descfront = $instanceinfo->desc_front;
@@ -165,15 +160,8 @@ $descback = $instanceinfo->desc_back;
 
 $tableheaders = [$descfront, $descback];
 
-if (isset($_GET['listid'])) {
-    $checkapi = new \mod_vocabcoach\external\vocab_api();
-    $data = $checkapi->get_list_vocabs($_GET['listid']);
-} else if (isset($_GET['userid'])) {
-    $bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
-    $data = $bm->get_vocabs($stage, $force);
-} else {
-    $data = null;
-}
+$bm = new \mod_vocabcoach\box_manager($cmid, $USER->id);
+$data = $bm->get_vocabs($stage, true);
 
 $pdf->colored_table($tableheaders, $data);
 $pdf->Output(get_string('pdf_filename', 'mod_vocabcoach'));

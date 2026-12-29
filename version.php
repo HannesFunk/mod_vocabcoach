@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 /** @var stdClass $plugin */
 $plugin->component = 'mod_vocabcoach';
 $plugin->release = '0.1.2';
-$plugin->version = 2026040922;
+$plugin->version = 2026040923;
 $plugin->requires = 2026042000;
 $plugin->maturity = MATURITY_ALPHA;
